@@ -12,7 +12,7 @@ artifacts = ["*.dll"]  # only wheel keeps DLLs
 
 [project]
 name = "bipl"
-version = "0.7.5"
+version = "0.7.6"
 description = "Openslide/libtiff/GDAL ndarray-like interface and lazy parallel tile-based processing"
 readme = "README.md"
 requires-python = ">=3.13, <3.15"
@@ -43,7 +43,7 @@ dependencies = [
     "imagecodecs>=2026",
     "lxml",
     "numpy >=1.21, <3",
-    "opencv-python-headless~=4.0",
+    "opencv-python-headless >=4, <6",
     "packaging",
     "pillow",
     "pydantic~=2.0",
@@ -65,7 +65,7 @@ dev-core = [
     "flake8-pyproject",
     "flake8-simplify",
     "isort",
-    "mypy~=1.19",
+    "mypy~=2.0",
     "pytest~=9.0",
     "ruff~=0.15.0",
 ]
