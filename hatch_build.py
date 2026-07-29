@@ -15,7 +15,7 @@ _BASEURL = (
     '/v{version}/openslide_bin-{version}-py3-none-win_amd64.whl'
 )
 _LIBS = {
-    '4.0.0.13': 'libopenslide-1.dll',
+    '4.0.1.2': 'libopenslide-1.dll',
 }
 _URLS = {
     _BASEURL.format(version=version): re.compile(re.escape(regex))
