@@ -170,5 +170,10 @@ line-length = 79
 target-version = ['py313']
 skip-string-normalization = true
 
+[tool.isort]
+profile = "black"
+line_length = 79
+atomic = true
+
 [tool.ruff.format]
 quote-style = "single"

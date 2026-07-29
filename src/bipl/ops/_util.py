@@ -6,7 +6,9 @@ __all__ = [
     'keep3d',
     'merge_intervals',
     'normalize_loc',
+    'padslice',
     'probs_to_rgb_heatmap',
+    'rescale_crop',
     'resize',
 ]
 

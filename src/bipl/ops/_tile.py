@@ -1,7 +1,7 @@
 __all__ = ['BlendCropper', 'Decimator', 'Reconstructor', 'Stripper', 'Zipper']
 
 from collections import defaultdict, deque
-from collections.abc import Callable, Generator, Iterable, Iterator
+from collections.abc import Callable, Generator, Iterable
 from dataclasses import dataclass
 from functools import partial
 
@@ -151,12 +151,12 @@ class BlendCropper:
             for iy, ix, m in zip(iys.tolist(), ixs.tolist(), cells[iys, ixs])
         }
 
-    def __call__(self, src: Iterable[Tile]) -> Iterator[Tile]:
+    def __call__(self, src: Iterable[Tile]) -> Generator[Tile]:
         """Merge and split tiles."""
         # TODO: relax input/output order
         return self.call(src)
 
-    def _2x2(self, src: Iterable[Tile]) -> Iterator[Tile]:
+    def _2x2(self, src: Iterable[Tile]) -> Generator[Tile]:
         ops = defaultdict[NDIndex, list[_Op]](list)
         ov = self.overlap
 
@@ -174,7 +174,7 @@ class BlendCropper:
                 ops[iy + 1, ix].append(u.send)
                 ops[iy + 1, ix + 1].append(partial(_final_send, u))
 
-    def _3x3(self, src: Iterable[Tile]) -> Iterator[Tile]:
+    def _3x3(self, src: Iterable[Tile]) -> Generator[Tile]:
         last_iy = -1
         buf = deque[Tile]()
         ops = defaultdict[NDIndex, list[_Op]](list)

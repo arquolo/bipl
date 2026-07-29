@@ -14,7 +14,7 @@ __all__ = ['Openslide']
 
 import atexit
 import weakref
-from collections.abc import Iterator
+from collections.abc import Generator
 from ctypes import (
     POINTER,
     addressof,
@@ -119,7 +119,7 @@ _init_4x_icc()
 _CACHE = _init_4x_cache()
 
 
-def _ntas_to_iter(null_terminated_array_of_strings) -> Iterator[bytes]:
+def _ntas_to_iter(null_terminated_array_of_strings) -> Generator[bytes]:
     if not null_terminated_array_of_strings:
         return
     i = 0

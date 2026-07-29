@@ -2,7 +2,7 @@ __all__ = ['Mosaic', 'Patches', 'Tiles']
 
 import dataclasses
 import warnings
-from collections.abc import Callable, Iterable, Iterator, Sequence
+from collections.abc import Callable, Generator, Iterable, Iterator, Sequence
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from functools import partial
@@ -330,7 +330,7 @@ class _Scoped:
     source: Iterable[Tile]
     _ctx: AbstractContextManager
 
-    def __iter__(self) -> Iterator[Tile]:
+    def __iter__(self) -> Generator[Tile]:
         with self._ctx:
             yield from self.source
 
@@ -360,7 +360,7 @@ class _Merged:
     source: Iterable[Tile]
     bcr: BlendCropper
 
-    def __iter__(self) -> Iterator[Tile]:
+    def __iter__(self) -> Generator[Tile]:
         return self.bcr(self.source)
 
 

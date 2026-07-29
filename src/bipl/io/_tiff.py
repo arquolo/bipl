@@ -11,7 +11,7 @@ __all__ = ['Tiff']
 import struct
 import sys
 import warnings
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Generator, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from enum import Enum
@@ -583,7 +583,7 @@ class _BaseImage(PartMixin, ChainedImage):
 
     def parts(
         self, locs: Sequence[tuple[Span, ...]], max_workers: int = 0
-    ) -> Iterator[Patch]:
+    ) -> Generator[Patch]:
         if not locs:
             return
         n = len(locs)
@@ -632,7 +632,7 @@ class _BaseImage(PartMixin, ChainedImage):
             nbytes = self.spans[iyx] @ [-1, 1]
             (ids, nulls)[int(nbytes) == 0].append(iyx)
 
-        prev_tiles: Iterator[tuple[NDIndex, np.ndarray | None]]
+        prev_tiles: Iterable[tuple[NDIndex, np.ndarray | None]]
         if self.prev is not None and nulls:
             prev_parts = self.prev.parts(
                 [
@@ -643,7 +643,7 @@ class _BaseImage(PartMixin, ChainedImage):
             )
             prev_tiles = ((i, a) for i, (_, a) in zip(nulls, prev_parts))
         else:
-            prev_tiles = ((i, None) for i in nulls)
+            prev_tiles = [(i, None) for i in nulls]
 
         ids = sorted(ids, key=self.spans[:, :, :, 0].__getitem__)
         tiles = zip(ids, starmap_n(self.tile, ids, max_workers=max_workers))
@@ -675,7 +675,10 @@ class _BaseImage(PartMixin, ChainedImage):
                 pos += 1
 
     # (n yx lo/hi)
-    def _init_index(self, boxes: np.ndarray) -> tuple[
+    def _init_index(
+        self,
+        boxes: np.ndarray,
+    ) -> tuple[
         np.ndarray,
         np.ndarray,
         np.ndarray,
@@ -803,7 +806,7 @@ class Tiff(Driver):
             self._ifds[0].properties()
         )
 
-    def _iter_ifds(self) -> Iterator[_ImageFileDirectory]:
+    def _iter_ifds(self) -> Generator[_ImageFileDirectory]:
         header = self._buf.pread(4, 0)
         byteorder = {b'II': '<', b'MM': '>', b'EP': '<'}.get(header[:2])
         if byteorder is None:

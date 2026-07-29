@@ -6,7 +6,7 @@ Driver based on cv2
 
 __all__ = ['Raw']
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Generator, Sequence
 from dataclasses import dataclass
 from functools import cached_property
 
@@ -34,7 +34,7 @@ class _Level(ImageLevel):
 
     def parts(
         self, locs: Sequence[tuple[Span, ...]], max_workers: int = 0
-    ) -> Iterator[Patch]:
+    ) -> Generator[Patch]:
         data = self.numpy()
         return (Patch(loc, padslice(data, *loc)) for loc in locs)
 

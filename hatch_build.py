@@ -1,7 +1,6 @@
 import io
 import re
 import shutil
-import sys
 from pathlib import Path
 from typing import Any
 from urllib.request import urlopen

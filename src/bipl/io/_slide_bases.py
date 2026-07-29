@@ -1,7 +1,7 @@
 __all__ = ['Driver', 'Image', 'ImageLevel', 'PartMixin']
 
 import re
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Generator, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from itertools import starmap
 from typing import TYPE_CHECKING, Self, final
@@ -67,7 +67,8 @@ class Image:  # TODO: use Image everywhere
         self, locs: Sequence[tuple[Span, ...]], max_workers: int = 0
     ) -> Iterator[Patch]:
         im = self.numpy()
-        return (Patch(loc, padslice(im, *loc)) for loc in locs)
+        for loc in locs:
+            yield Patch(loc, padslice(im, *loc))
 
     def rescale(self, scale: float) -> 'Image':
         """
@@ -286,14 +287,14 @@ class TiledProxyLevel(PartMixin, ImageLevel):
 
     def parts(
         self, locs: Sequence[tuple[Span, ...]], max_workers: int = 0
-    ) -> Iterator[Patch]:
+    ) -> Generator[Patch]:
         # TODO: make `resize` & `postprocess` parallel
         for loc, a in zip(locs, self._parts(locs, max_workers)):
             yield Patch(loc, self._postprocess(a))
 
     def _parts(
         self, locs: Sequence[tuple[Span, ...]], max_workers: int = 0
-    ) -> Iterator[np.ndarray]:
+    ) -> Generator[np.ndarray]:
         locs_a = np.asarray(locs, 'i')  # (n yx lo/hi)
         s_locs = locs_a * self.downsample  # (n yx lo/hi)
         r_shapes = locs_a @ [-1, 1]  # (n yx)
