@@ -39,7 +39,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "glow~=0.15.0",
+    "glow~=0.16.0",
     "imagecodecs>=2026",
     "lxml",
     "numpy >=1.21, <3",

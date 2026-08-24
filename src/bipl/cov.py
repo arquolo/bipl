@@ -16,7 +16,7 @@ from pathlib import Path
 import geojson
 import uvicorn
 from fastapi import FastAPI
-from glow.cli import parse_args
+from glow import cli
 
 from bipl._cov import Update
 
@@ -72,4 +72,4 @@ def _main(rootdir: Path, host: str, port: int = 7575) -> None:
 
 
 if __name__ == '__main__':
-    parse_args(_main)
+    cli.run(_main)
